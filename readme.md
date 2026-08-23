@@ -1,9 +1,9 @@
-Prime Number Display with LED Indicator
+# ATmega16-Based Embedded System for Real-Time Prime Detection
 
-https://img.shields.io/badge/Proteus-8.0-orange
-https://img.shields.io/badge/Language-C-blue
-https://img.shields.io/badge/MCU-ATmega16-green
-https://img.shields.io/badge/Status-Completed-brightgreen
+![Proteus](https://img.shields.io/badge/Proteus-8.0-orange)
+![Language](https://img.shields.io/badge/Language-C-blue)
+![MCU](https://img.shields.io/badge/MCU-ATmega16-green)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
 
 ---
 
@@ -17,61 +17,60 @@ Note: This project was originally implemented on real hardware during the Microp
 
 🎯 Functional Requirements
 
-· Display numbers 1 to 100 sequentially on the LCD.
-· For each number, check if it is prime.
-· If the number is prime, turn on the LED for 1 second.
-· Continue the loop indefinitely.
+Â· Display numbers 1 to 100 sequentially on the LCD.
+Â· For each number, check if it is prime.
+Â· If the number is prime, turn on the LED for 1 second.
+Â· Continue the loop indefinitely.
 
 ---
 
-🧠 Implementation Logic
+🧠  Implementation Logic
 
 1. LCD Display
-
-· An array num[100] stores the formatted string for display.
-· sprintf() converts each integer to a string.
-· lcd_puts() displays the string on the LCD.
-
+   - An array `num[100]` stores the formatted string for display.
+   - `sprintf()` converts each integer to a string.
+   - `lcd_puts()` displays the string on the LCD.
+   - 
 2. Prime Number Detection
 
-· A nested loop checks divisibility of i by all numbers from 1 to i.
-· A counter sh increments whenever i % j == 0.
-· If sh == 2 (only divisible by 1 and itself), the number is prime.
+   - A nested loop checks divisibility of `i` by all numbers from 1 to i.
+   - A counter `sh` increments whenever `i % j == 0`.
+   - If `sh == 2` (only divisible by 1 and itself), the number is prime.
 
 3. LED Control
 
-· When a prime is detected, PORTB.1 is set to 1 (LED on), waits 1 second, then turns it off (PORTB.1 = 0).
+   - When a prime is detected, PORTB.1 is set to 1 (LED on), waits 1 second, then turns it off (PORTB.1 = 0).
 
 4. Timing and Loop
 
-· After each number, the LCD clears after a 1-second delay.
-· The process runs continuously in an infinite while(1) loop.
+   - After each number, the LCD clears after a 1-second delay.
+   - The process runs continuously in an infinite while(1) loop.
 
 ---
 
-📁 Project Structure
+📂 Project Structure
 
 ```
 prime_lcd_project/
-�?
-├── README.md                				 # Project documentation
-�?
+│
+├── README.md                     # Project documentation
+│
 ├── src/
-�?  └── main.c                 # Main C code for ATmega16
-�?
+│   └── main.c                    # Main C code for ATmega16
+│
 ├── proteus/
-�?  └── prime_lcd.pdsprj    			    # Proteus simulation file
-�?
+│   └── prime_lcd.pdsprj          # Proteus simulation file
+│
 ├── docs/
-�?  └── report.pdf          			    # Original Persian report (for reference)
-�?
+│   └── report.pdf                # Original Persian report (for reference)
+│
 └── media/
-    └── demo.mp4           				   # Simulation demo video
+    └── demo.mp4                  # Simulation demo video
 ```
 
 ---
 
-💻 Source Code (main.c)
+🖥️ Source Code (main.c)
 
 ```c
 #include <mega16.h>
@@ -131,25 +130,25 @@ Component Pin Mapping
 LCD PORTA (data + control)
 LED PORTB.1 (output)
 
-The LCD is configured using the built‑in LCD library for CodeVisionAVR.
-The __lcd_port = 0x1B directive maps the LCD to PORTA.
+The LCD is configured using the built-in LCD library for CodeVisionAVR.
+The `__lcd_port = 0x1B` directive maps the LCD to PORTA.
 
 ---
 
-🖥�?Simulation (Proteus)
+🖥️ Simulation (Proteus)
 
 The project was simulated using Proteus 8 Professional to verify:
 
-· Correct LCD display output
-· Prime detection logic
-· LED timing and control
+   - Correct LCD display output
+   - Prime detection logic
+   - LED timing and control
 
 Components used in simulation:
 
-· ATmega16 microcontroller
-· LM016L (16×2 LCD)
-· Resistor + LED (for prime indication)
-· Clock source and power supply
+   - ATmega16 microcontroller
+   - LM016L (16×2 LCD)
+   - Resistor + LED (for prime indication)
+   - Clock source and power supply
 
 ---
 
@@ -157,23 +156,23 @@ Components used in simulation:
 
 Prerequisites
 
-· Proteus 8 Professional (or newer)
-· CodeVisionAVR or any AVR compiler (for simulation)
-· AVR GCC (for compiling the C code)
+   - Proteus 8 Professional (or newer)
+   - CodeVisionAVR or any AVR compiler (for simulation)
+   - AVR GCC (for compiling the C code)
 
 Steps to Run the Simulation
 
 1. Open proteus/proteus.pdsprj in Proteus.
-2. Double‑click the ATmega16 model and load src\Debug\Exe\Fatemeh Ramazanian.hex as the source file.
-3. Start VSM Debugging (Debug �?Start VSM Debugging) to compile the code.
+2. Double click the ATmega16 model and load `src\Debug\Exe\main.hex` as the source file.
+3. Start VSM Debugging (Debug →  Start VSM Debugging) to compile the code.
 4. Run the simulation (F12 or click the Play button).
 5. Observe the LCD displaying numbers 1 to 100 and the LED lighting up for prime numbers.
 
 Expected Behavior
 
-· LCD shows numbers from 1 to 100 sequentially.
-· LED turns on for 1 second when a prime number (2, 3, 5, 7, 11, �? is displayed.
-· The cycle repeats indefinitely.
+Â· LCD shows numbers from 1 to 100 sequentially.
+Â· LED turns on for 1 second when a prime number (2, 3, 5, 7, 11, â€? is displayed.
+Â· The cycle repeats indefinitely.
 
 ---
 
@@ -181,20 +180,20 @@ Expected Behavior
 
 Challenge 1: Efficient Prime Detection
 
-· Problem: Checking primality for each number up to 100 required a nested loop.
-· Solution: Used a simple divisor‑counting method (sh counter) to detect primes without complex optimizations.
+   - Problem: Checking primality for each number up to 100 required a nested loop.
+   - Solution: Used a simple divisor counting method (`sh counter`) to detect primes without complex optimizations.
 
 Challenge 2: LCD String Formatting
 
-· Problem: Converting integers to strings for LCD display.
-· Solution: Used sprintf() to format the number and lcd_puts() to display it.
+   - Problem: Converting integers to strings for LCD display.
+   - Solution: Used `sprintf()` to format the number and `lcd_puts()` to display it.
 
 Key Takeaways
 
-· Understanding prime number logic in embedded C.
-· Interfacing an LCD with ATmega16 using the built‑in library.
-· Using ports for both output (LED) and LCD communication.
-· Simulating a complete embedded system in Proteus.
+   - Understanding prime number logic in embedded C.
+   - Interfacing an LCD with ATmega16 using the built-in library.
+   - Using ports for both output (LED) and LCD communication.
+   - Simulating a complete embedded system in Proteus.
 
 ---
 
@@ -203,7 +202,7 @@ Key Takeaways
 Improvement Description
 Faster Detection Use the square‑root optimization for primality checks.
 Interactive Control Add a button to start/stop or reset the sequence.
-Display Enhancement Show "Prime!" message on the LCD when a prime appears.
+Display Enhancement Show `"Prime!"` message on the LCD when a prime appears.
 Hardware Implementation Deploy the code on actual ATmega16 hardware with an LCD and LED.
 
 ---
@@ -223,7 +222,7 @@ This project is for educational and portfolio purposes only. All rights reserved
 
 ---
 
-�?If you find this project useful, please consider giving it a star!
+⭐ If you find this project useful, please consider giving it a star!
 
 ---
 
