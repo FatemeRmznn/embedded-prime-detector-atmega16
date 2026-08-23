@@ -17,10 +17,10 @@ Note: This project was originally implemented on real hardware during the Microp
 
 🎯 Functional Requirements
 
-Â· Display numbers 1 to 100 sequentially on the LCD.
-Â· For each number, check if it is prime.
-Â· If the number is prime, turn on the LED for 1 second.
-Â· Continue the loop indefinitely.
+   - Display numbers 1 to 100 sequentially on the LCD.
+   - For each number, check if it is prime.
+   - If the number is prime, turn on the LED for 1 second.
+   - Continue the loop indefinitely.
 
 ---
 
@@ -39,7 +39,7 @@ Note: This project was originally implemented on real hardware during the Microp
 
 3. LED Control
 
-   - When a prime is detected, PORTB.1 is set to 1 (LED on), waits 1 second, then turns it off (PORTB.1 = 0).
+   - When a prime is detected, PORTB.1 is set to 1 (LED on), waits 1 second, then turns it off (`PORTB.1 = 0`).
 
 4. Timing and Loop
 
@@ -170,9 +170,9 @@ Steps to Run the Simulation
 
 Expected Behavior
 
-Â· LCD shows numbers from 1 to 100 sequentially.
-Â· LED turns on for 1 second when a prime number (2, 3, 5, 7, 11, â€? is displayed.
-Â· The cycle repeats indefinitely.
+   - LCD shows numbers from 1 to 100 sequentially.
+   - LED turns on for 1 second when a prime number (2, 3, 5, 7, 11, â€? is displayed.
+   - The cycle repeats indefinitely.
 
 ---
 
