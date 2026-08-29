@@ -171,7 +171,7 @@ Steps to Run the Simulation
 Expected Behavior
 
    - LCD shows numbers from 1 to 100 sequentially.
-   - LED turns on for 1 second when a prime number (2, 3, 5, 7, 11, â€? is displayed.
+   - LED turns on for 1 second when a prime number (2, 3, 5, 7, 11, ...) is displayed.
    - The cycle repeats indefinitely.
 
 ---
